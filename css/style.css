@@ -395,11 +395,12 @@ textarea{min-height:140px;resize:vertical}
   .hero-mark-sub{margin-top:10px}
 }
 
-/* Startseite am Handy: Logo nur einmal (groß im Startbereich) */
-@media (max-width:860px){
-  .home .site-header .brand-logo{display:none}
-  .home .site-header .brand::before{content:"";display:block;width:1px;height:38px}
+/* Handy: Kopfzeile mit Logo und Ort, damit sie nicht leer wirkt (auch auf der Startseite) */
+@media (max-width:720px){
+  .site-header .brand-logo{height:42px}
+  .site-header .brand-place{display:block;font-size:.78rem;line-height:1.25;max-width:8.5em;color:var(--ink-soft);border-left:1px solid #d3d9c8;padding-left:12px}
 }
+@media (max-width:340px){.site-header .brand-place{display:none}}
 
 
 /* Laub liegt hinter Texten, Buttons und Formularen (Hintergründe der Abschnitte bleiben darunter) */
