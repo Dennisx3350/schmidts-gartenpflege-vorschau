@@ -456,3 +456,33 @@ main .finder-result,main .build-summary{z-index:41}
   .cut-swipe:not([hidden]){display:block;position:absolute;left:16px;bottom:16px;font:600 .85rem var(--sans);color:#f4efe6;background:rgba(18,55,14,.55);border:1px solid rgba(244,239,230,.35);border-radius:999px;padding:7px 12px;pointer-events:none}
   .cut-replay{right:16px}
 }
+
+/* Gutschein mit Logo: grüner Kopf, cremefarbener Innenteil, goldene Linien */
+.voucher{padding:0;overflow:hidden;background:#fbf7ec;border:0;border-radius:10px;outline:0;box-shadow:0 14px 34px rgba(18,55,14,.18),0 0 0 1px rgba(18,55,14,.12)}
+.voucher::after{inset:10px;border:1px solid rgba(185,148,92,.75);border-radius:6px}
+.v-head{background:linear-gradient(160deg,#1b4a16,#12370E 60%,#0d2a0a);padding:26px 24px 18px;position:relative}
+.v-head::after{content:"";position:absolute;left:24px;right:24px;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.v-logo{display:block;width:min(210px,62%);height:auto;margin:0 auto}
+.voucher .v-title{font-family:var(--serif);font-weight:800;font-size:1.05rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-top:10px}
+.v-body{position:relative;padding:22px 28px 6px}
+.v-mark{position:absolute;right:-46px;bottom:-40px;width:230px;opacity:.035;pointer-events:none}
+.voucher .v-for{font-size:1.2rem;margin-top:0!important}
+.voucher .v-what{font-size:1.6rem;font-weight:800;color:var(--forest);border-color:rgba(185,148,92,.45)}
+.v-foot{display:flex;flex-direction:column;gap:2px;font-size:.78rem;color:var(--ink-soft);padding:12px 24px 22px;margin:0!important}
+@media (max-width:560px){.v-body{padding:18px 20px 4px}.voucher .v-what{font-size:1.35rem}}
+
+/* Knopf für Hausverwaltungen in der Kopfzeile */
+.nav .nav-hv{border:1.5px solid var(--forest);color:var(--forest);font-weight:700;padding:6.5px 12px;margin-left:6px}
+.nav .nav-hv:hover,.nav .nav-hv[aria-current="page"]{background:var(--forest);color:#fff;box-shadow:none}
+@media (max-width:860px){.nav .nav-hv{margin:8px 0 0;text-align:center}}
+/* Hinweis für Hausverwaltungen im Startbereich */
+.hv-hint{margin-top:14px!important;font-size:.95rem}
+.hv-hint a{color:var(--forest);font-weight:700}
+
+.nav a{white-space:nowrap}
+@media (min-width:861px) and (max-width:1260px){
+  .nav .nav-start{display:none}
+  .site-header .brand-place{display:none}
+  .nav a{padding:8px 9px}
+  .nav .nav-tel span{display:none}
+}
