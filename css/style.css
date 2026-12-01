@@ -198,7 +198,7 @@ textarea{min-height:140px;resize:vertical}
   .plan:first-child{border-top:0}
   .field-row{grid-template-columns:1fr}
   .site-footer .wrap{grid-template-columns:1fr}
-  .section-cut{height:230px;margin-top:40px}
+  .section-cut{height:270px;margin-top:28px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.site-header,.cta,.site-footer{display:none}}
