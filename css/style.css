@@ -1,0 +1,450 @@
+/* Überschriften-Schrift passend zum Logo: Nunito (SIL Open Font License), lokal ausgeliefert */
+@font-face{font-family:"Nunito";src:url("../fonts/nunito-latin-wght.woff2") format("woff2");font-weight:200 1000;font-style:normal;font-display:swap}
+/* Schmidt Garten- & Landschaftsbau – Stylesheet
+   Farben: Hausfarben der Geschäftspapiere (Klassik) */
+:root{
+  --forest:#12370E;
+  --moss:#3e6a36;
+  --moss-light:#dde7cf;
+  --gold:#b9945c;
+  --gold-dark:#8a6a3a;
+  --ground:#f3eddc;
+  --white:#fcfaf3;
+  --soil:#5b4636;
+  --stone:#b8b2a7;
+  --ink:#15301a;
+  --ink-soft:#4a5643;
+  --serif:"Nunito","Arial Rounded MT Bold","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --wrap:1120px;
+  --measure:68ch;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ground);color:var(--ink);
+  font:400 1.0625rem/1.65 var(--sans);
+}
+img,svg{display:block;max-width:100%}
+a{color:var(--moss)}
+a:hover{color:var(--forest)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--forest);color:#fff;padding:10px 16px;z-index:100}
+.skip:focus{left:12px;top:12px}
+
+h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.12;margin:0 0 .5em;color:var(--forest);letter-spacing:-.01em}
+h1{font-size:clamp(2.3rem,5.4vw,4.1rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
+h3{font-size:1.35rem}
+p{margin:0 0 1em;max-width:var(--measure)}
+.lead{font-size:1.2rem;color:var(--ink-soft)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+
+/* Kopfzeile */
+.site-header{background:var(--white);border-bottom:1px solid #d7ddd2;position:sticky;top:0;z-index:50}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--forest)}
+.brand svg{width:38px;height:38px;flex:none}
+.brand-name{font-family:var(--serif);font-size:1.3rem;line-height:1.1}
+.brand-name small{display:block;font-family:var(--sans);font-size:.78rem;color:var(--ink-soft);letter-spacing:.01em}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;align-items:center}
+.nav a{display:block;padding:8px 12px;text-decoration:none;color:var(--ink);border-radius:6px}
+.nav a:hover{background:var(--ground)}
+.nav a[aria-current="page"]{color:var(--moss);box-shadow:inset 0 -2px 0 var(--gold)}
+.nav .nav-call{background:var(--forest);color:#fff;margin-left:8px}
+.nav .nav-call:hover{background:var(--moss);color:#fff}
+.nav-toggle{display:none;background:none;border:1px solid #c9d1c4;border-radius:6px;padding:8px 12px;font:inherit;color:var(--forest);cursor:pointer}
+
+/* Buttons */
+.btn{display:inline-block;padding:13px 22px;border-radius:6px;text-decoration:none;font-weight:600;border:2px solid var(--forest);line-height:1.2}
+.btn-primary{background:var(--forest);color:#fff}
+.btn-primary:hover{background:var(--moss);border-color:var(--moss);color:#fff}
+.btn-ghost{color:var(--forest);background:transparent}
+.btn-ghost:hover{background:var(--white)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* Startseite: Hero mit Bodenschnitt */
+.hero{padding:72px 0 0;background:var(--white)}
+.hero h1{max-width:15ch}
+.hero .lead{max-width:52ch}
+.section-cut{margin-top:56px;width:100%;height:auto}
+.section-cut text{font-family:var(--serif);font-style:italic;fill:var(--ink-soft)}
+
+/* Abschnitte */
+.section{padding:84px 0}
+.section-white{background:var(--white)}
+.section-head{max-width:var(--measure);margin-bottom:40px}
+
+/* Leistungen */
+.services{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:40px 56px}
+.services li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.services svg{width:44px;height:44px;color:var(--moss)}
+.services h3{margin-bottom:.3em}
+.services p{margin:0;color:var(--ink-soft)}
+.service-detail{display:grid;grid-template-columns:1fr 2fr;gap:24px 56px;padding:44px 0;border-top:1px solid #d3dacd}
+.service-detail:first-child{border-top:0;padding-top:0}
+.service-detail ul{margin:0 0 1em;padding-left:1.2em}
+.service-detail li{margin-bottom:.3em}
+
+/* Ablauf */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:step}
+.steps li{counter-increment:step;border-top:2px solid var(--gold);padding-top:20px}
+.steps li::before{content:counter(step);display:block;font-family:var(--serif);font-size:2.4rem;line-height:1;color:var(--gold-dark);margin-bottom:12px}
+.steps p{margin:0;color:var(--ink-soft)}
+
+/* Pflege-Abos */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #cdd5c8;border-radius:10px;overflow:hidden;background:var(--white)}
+.plan{padding:28px 24px;border-left:1px solid #cdd5c8;display:flex;flex-direction:column}
+.plan:first-child{border-left:0}
+.plan-featured{background:var(--forest);color:#e8ede4}
+.plan-featured h3,.plan-featured .price{color:#fff}
+.plan-featured .plan-note{color:var(--gold)}
+.plan.plan-featured li{color:#d5ddd1}
+.plan-note{font-size:.88rem;color:var(--gold-dark);min-height:1.4em;margin:0 0 6px}
+.price{font-family:var(--serif);font-size:2.4rem;line-height:1;color:var(--forest);margin:8px 0 2px}
+.price span{font-family:var(--sans);font-size:.95rem}
+.plan ul{margin:18px 0 22px;padding-left:1.1em;flex:1}
+.plan li{margin-bottom:.4em;color:var(--ink-soft);font-size:.97rem}
+.plan .btn{text-align:center}
+.plan-featured .btn{background:var(--gold);border-color:var(--gold);color:var(--forest)}
+.plan-featured .btn:hover{background:#cfae7a;border-color:#cfae7a}
+.fineprint{font-size:.92rem;color:var(--ink-soft);margin-top:20px}
+
+/* Über mich */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start}
+.quote{font-family:var(--serif);font-size:1.45rem;line-height:1.4;color:var(--forest);border-left:3px solid var(--gold);padding-left:22px;margin:0 0 1.2em}
+.quote cite{display:block;font-family:var(--sans);font-style:normal;font-size:.95rem;color:var(--ink-soft);margin-top:10px}
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--moss-light)}
+.timeline li{position:relative;padding:0 0 28px 26px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--white);border:2px solid var(--moss)}
+.timeline b{display:block;font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--forest)}
+.timeline p{margin:0;color:var(--ink-soft)}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{padding:14px 0;border-bottom:1px solid #d3dacd;display:flex;justify-content:space-between;gap:16px}
+.facts li span:last-child{font-family:var(--serif);color:var(--forest);text-align:right}
+
+/* Kontakt-Band */
+.cta{background:var(--forest);color:#dfe6da;padding:72px 0}
+.cta h2{color:#fff}
+.cta p{color:#c9d3c5}
+.cta .btn-primary{background:var(--gold);border-color:var(--gold);color:var(--forest)}
+.cta .btn-primary:hover{background:#cfae7a;border-color:#cfae7a}
+.cta .btn-ghost{border-color:#9fb19c;color:#fff}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+/* Kontaktseite */
+.contact{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:start}
+.contact-list{list-style:none;margin:0 0 24px;padding:0}
+.contact-list li{padding:16px 0;border-bottom:1px solid #d3dacd}
+.contact-list span{display:block;font-size:.9rem;color:var(--ink-soft)}
+.contact-list a,.contact-list strong{font-family:var(--serif);font-size:1.3rem;font-weight:400;color:var(--forest);text-decoration:none}
+form{background:var(--white);border:1px solid #cdd5c8;border-radius:10px;padding:28px}
+.field{margin-bottom:18px}
+label{display:block;font-weight:600;margin-bottom:6px;font-size:.97rem}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #b9c3b4;border-radius:6px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--moss)}
+textarea{min-height:140px;resize:vertical}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hint{font-size:.9rem;color:var(--ink-soft);margin-top:12px}
+.form-status{margin-top:14px;font-weight:600;color:var(--moss)}
+
+/* Rechtstexte */
+.legal{max-width:760px}
+.legal h2{font-size:1.5rem;margin-top:1.8em}
+.legal h3{font-size:1.15rem;margin-top:1.4em}
+.ph{background:#fff1b8;padding:0 4px;border-radius:3px}
+.notice{background:#fff8dc;border:1px solid #e8d48a;border-radius:8px;padding:16px 20px;margin-bottom:36px;max-width:760px}
+
+/* Seitenkopf Unterseiten */
+.page-head{background:var(--white);padding:64px 0 48px;border-bottom:1px solid #d7ddd2}
+.page-head h1{font-size:clamp(2.1rem,4.4vw,3.2rem);max-width:20ch}
+.page-head .lead{margin:0}
+
+/* Fußzeile */
+.site-footer{background:#0c2a0a;color:#aebbaa;padding:48px 0 32px;font-size:.95rem}
+.site-footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.site-footer a{color:#dfe6da;text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin-bottom:6px}
+.site-footer .brand-name{color:#fff}
+.site-footer .brand-name small{color:#aebbaa}
+.footer-bottom{grid-column:1/-1;border-top:1px solid #1f3f1b;padding-top:20px;margin-top:8px;font-size:.88rem}
+
+/* Responsiv */
+@media (max-width:960px){
+  .plans{grid-template-columns:repeat(2,1fr)}
+  .plan:nth-child(3){border-left:0}
+  .plan:nth-child(n+3){border-top:1px solid #cdd5c8}
+  .about,.contact,.service-detail{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:860px){
+  .nav-toggle{display:block}
+  .nav{position:absolute;left:0;right:0;top:100%;background:var(--white);border-bottom:1px solid #d7ddd2;display:none}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;align-items:stretch;padding:8px 16px 16px}
+  .nav a{padding:12px}
+  .nav .nav-call{margin:8px 0 0;text-align:center}
+}
+@media (max-width:720px){
+  body{font-size:1rem}
+  .brand-name{font-size:1.12rem;white-space:nowrap}
+  .brand svg{width:32px;height:32px}
+  .hero{padding-top:44px}
+  .section{padding:60px 0}
+  .services,.steps{grid-template-columns:1fr;gap:28px}
+  .plans{grid-template-columns:1fr}
+  .plan{border-left:0;border-top:1px solid #cdd5c8}
+  .plan:first-child{border-top:0}
+  .field-row{grid-template-columns:1fr}
+  .site-footer .wrap{grid-template-columns:1fr}
+  .section-cut{height:230px;margin-top:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.site-header,.cta,.site-footer{display:none}}
+
+/* Mäh-Animation auf der Startseite */
+.section-cut .anim-only{opacity:0}
+.section-cut.is-animated .lbl{opacity:0;transition:opacity .45s ease}
+.section-cut.is-animated .lbl.on{opacity:1}
+.cut-replay-wrap{position:relative}
+.cut-replay{position:absolute;right:24px;bottom:16px;font:600 .9rem var(--sans);color:#f4efe6;background:rgba(18,55,14,.55);border:1px solid rgba(244,239,230,.35);border-radius:999px;padding:7px 14px;cursor:pointer}
+.cut-replay:hover{background:rgba(18,55,14,.8)}
+
+/* Gartenkalender */
+.cal-months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;border-bottom:1px solid #d3dacd;padding-bottom:4px;overflow-x:auto;scrollbar-width:none}
+.cal-months::-webkit-scrollbar{display:none}
+.cal-months button{font:600 .95rem var(--sans);color:var(--ink-soft);background:none;border:0;border-radius:6px;padding:10px 0;cursor:pointer;position:relative;min-width:52px}
+.cal-months button:hover{background:var(--ground)}
+.cal-months button.is-now::after{content:"";position:absolute;left:50%;top:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--gold)}
+.cal-months button[aria-selected="true"]{color:#fff;background:var(--forest)}
+.cal-panel{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:24px 56px;align-items:start;padding-top:36px}
+.cal-panel.swap{animation:calIn .35s ease}
+@keyframes calIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cal-name{display:block;font-family:var(--serif);font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;color:var(--forest)}
+.cal-now{display:inline-block;margin-top:12px;font-size:.92rem;color:var(--gold-dark)}
+.cal-tasks{margin:0;padding:0;list-style:none}
+.cal-tasks li{padding:12px 0 12px 30px;border-bottom:1px solid #e1e6dc;position:relative}
+.cal-tasks li::before{content:"";position:absolute;left:4px;top:19px;width:12px;height:7px;border-left:2px solid var(--moss);border-bottom:2px solid var(--moss);transform:rotate(-45deg)}
+.cal-cta{grid-column:2;justify-self:start;margin-top:8px}
+
+/* Werkzeug */
+.tools{background:var(--forest);color:#dfe6da;padding:84px 0}
+.tools h2,.tools h3{color:#fff}
+.tools .lead{color:#c9d3c5}
+.tool-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.tool-list li{border-top:1px solid #3d5241;padding-top:24px}
+.tool-list svg{width:48px;height:48px;color:var(--gold);margin-bottom:14px}
+.tool-list p{color:#c9d3c5;margin:0}
+
+@media (max-width:720px){
+  .cal-months{grid-template-columns:repeat(12,minmax(52px,1fr))}
+  .cal-panel{grid-template-columns:1fr;gap:16px}
+  .cal-cta{grid-column:1}
+  .tools{padding:60px 0}
+  .tool-list{grid-template-columns:1fr;gap:28px}
+}
+
+/* Abo-Finder */
+.finder{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start;background:none;border:0;padding:0}
+.finder-fields{display:grid;gap:26px}
+.ff{border:0;margin:0;padding:0;min-width:0}
+.ff legend,.ff>label{font-weight:600;margin-bottom:10px;padding:0}
+.ff-range{display:flex;align-items:center;gap:16px}
+.ff-range input{flex:1;accent-color:var(--moss);padding:0;border:0}
+.ff-range output{font-family:var(--serif);font-size:1.3rem;color:var(--forest);min-width:6.5em;text-align:right}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label,.check{position:relative;cursor:pointer;font-weight:400;margin:0}
+.seg input,.check input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;padding:10px 16px;border:1px solid #b9c3b4;border-radius:999px;background:#fff}
+.seg input:checked+span{background:var(--forest);border-color:var(--forest);color:#fff}
+.seg input:focus-visible+span,.check input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.check{display:block;margin-bottom:8px}
+.check span{display:inline-block;padding-left:34px;line-height:24px}
+.check span::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border:1px solid #b9c3b4;border-radius:5px;background:#fff}
+.check input:checked+span::before{background:var(--forest);border-color:var(--forest)}
+.check input:checked+span::after{content:"";position:absolute;left:7px;top:4px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.finder-result{background:var(--forest);color:#dfe6da;border-radius:10px;padding:28px;position:sticky;top:96px}
+.fr-label{margin:0;color:var(--gold);font-size:.95rem}
+.fr-name{font-family:var(--serif);font-size:2.3rem;line-height:1.1;color:#fff;margin:4px 0 14px}
+.fr-name.pop{animation:frPop .4s ease}
+@keyframes frPop{0%{opacity:.2;transform:translateY(6px)}100%{opacity:1;transform:none}}
+.fr-why{margin:0 0 16px;padding-left:1.1em}
+.fr-why li{margin-bottom:4px}
+.fr-note{font-size:.92rem;color:#e8d8b4}
+.fr-cta{background:var(--gold);border-color:var(--gold);color:var(--forest)}
+.fr-cta:hover{background:#cfae7a;border-color:#cfae7a;color:var(--forest)}
+.fr-small{font-size:.88rem;color:#aebbaa;margin:12px 0 0}
+.plan{transition:box-shadow .3s ease}
+.plan.plan-match{box-shadow:inset 0 0 0 3px var(--gold)}
+@media (max-width:860px){.finder{grid-template-columns:1fr}.finder-result{position:static}}
+
+/* Laubfall */
+.leaf-layer{position:fixed;inset:0;z-index:40;pointer-events:none}
+.leaf-toggle{margin-left:12px;font:inherit;font-size:.88rem;color:#dfe6da;background:none;border:0;border-bottom:1px solid #4a5d50;padding:0;cursor:pointer}
+.leaf-toggle:hover{color:#fff}
+.plan-tag{font-family:var(--serif);font-size:1.25rem;line-height:1.3;color:var(--forest);margin:6px 0 0}
+.plan-featured .plan-tag{color:#fff}
+
+/* Wunschpaket */
+.builder{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start;background:none;border:0;padding:0}
+.build-list{list-style:none;margin:0;padding:0;border-top:1px solid #d3dacd}
+.build-list li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #d3dacd}
+.build-list .check{margin:0;flex:1}
+.build-list .check span{line-height:1.35}
+.build-list .check span::before{top:2px}
+.build-list .check input:checked+span::after{top:6px}
+.build-list b{display:block;font-weight:600}
+.build-list small{display:block;color:var(--ink-soft);font-size:.9rem}
+.build-list select{width:auto;min-width:11.5em;font-size:.95rem;padding:8px 10px}
+.build-list select:disabled{opacity:.4}
+.build-list li.is-on b{color:var(--moss)}
+.bs-extra-label{color:#fff;margin-top:6px}
+.bs-extra{background:#fff;margin-bottom:16px;min-height:80px}
+.bs-cta:disabled{opacity:.5;cursor:not-allowed}
+@media (max-width:860px){.builder{grid-template-columns:1fr}.build-summary{position:static}}
+@media (max-width:520px){.build-list li{flex-direction:column;align-items:stretch;gap:8px}.build-list select{margin-left:34px;width:calc(100% - 34px)}}
+.fr-alt{color:#e8d8b4}.fr-alt:hover{color:#fff}
+.bs-bar{display:none}
+@media (max-width:860px){
+  .bs-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--forest);color:#fff;border-radius:10px;padding:10px 10px 10px 16px;box-shadow:0 6px 20px rgba(18,55,14,.25);animation:calIn .3s ease}
+  .bs-bar[hidden]{display:none}
+  .bs-bar button{font:600 .95rem var(--sans);background:var(--gold);color:var(--forest);border:0;border-radius:6px;padding:9px 14px;cursor:pointer}
+}
+
+/* Steuer-Tipp */
+.tip{font-size:.97rem;color:var(--ink-soft);margin-top:18px}
+.tax-rules{margin:0 0 1em;padding-left:1.2em}
+.tax-rules li{margin-bottom:.4em}
+.tax-calc{background:var(--forest);color:#dfe6da;border:0;border-radius:10px;padding:28px}
+.tax-calc label{color:#fff}
+.tax-row{display:flex;align-items:center;gap:10px}
+.tax-row input{font-family:var(--serif);font-size:1.6rem;max-width:200px}
+.tax-row span{font-family:var(--serif);font-size:1.6rem;color:#fff}
+.tax-out-label{margin:22px 0 0;color:var(--gold);font-size:.95rem}
+.tax-out{font-family:var(--serif);font-size:3rem;line-height:1.1;color:#fff;margin:4px 0 0}
+
+/* PLZ-Check */
+.plz{background:none;border:0;padding:0;margin-top:28px;max-width:460px}
+.plz label{font-weight:600}
+.plz-row{display:flex;gap:8px}
+.plz-row input{max-width:220px;letter-spacing:.08em}
+.plz-row .btn{padding:10px 18px}
+.plz-out{min-height:1.5em;margin:10px 0 0;font-weight:600}
+.plz-out.yes{color:var(--moss)}
+.plz-out.maybe{color:var(--gold-dark)}
+.plz-out.no{color:var(--ink-soft)}
+.cta .plz label{color:#fff}
+.cta .plz-row .btn{background:var(--gold);border-color:var(--gold);color:var(--forest)}
+.cta .plz-out.yes{color:#cfe3c4}
+.cta .plz-out.maybe{color:#e8d8b4}
+.cta .plz-out.no{color:#c9d3c5}
+
+/* Vorher-Nachher */
+.ba{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#eef1ea;user-select:none;max-width:960px}
+.ba-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-after{clip-path:inset(0 0 0 var(--pos))}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(18,55,14,.25);pointer-events:none}
+.ba-line::after{content:"‹ ›";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(18,55,14,.3);color:var(--forest);font:700 1.2rem/42px var(--sans);text-align:center}
+.ba-tag{position:absolute;top:14px;font:600 .9rem var(--sans);background:rgba(18,55,14,.7);color:#fff;padding:5px 12px;border-radius:999px;pointer-events:none}
+.ba-tag-l{left:14px}.ba-tag-r{right:14px}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;padding:0;border:0}
+.ba:has(.ba-range:focus-visible) .ba-line{background:var(--gold)}
+
+/* Gutschein */
+.gift{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.voucher-wrap{position:sticky;top:96px}
+.voucher-label{font-size:.95rem;color:var(--ink-soft);margin-bottom:10px}
+.voucher{background:#fdfcf8;border:1px solid #cdd5c8;border-radius:6px;padding:34px 30px 22px;text-align:center;position:relative;
+  box-shadow:0 10px 30px rgba(18,55,14,.12);outline:2px solid var(--gold);outline-offset:-12px}
+.voucher::after{content:"";position:absolute;inset:16px;border:1px solid var(--gold);pointer-events:none}
+.voucher svg{width:44px;height:44px;margin:0 auto 6px}
+.voucher p{max-width:none;margin:0}
+.v-title{font-family:var(--serif);font-size:2.6rem;color:var(--forest);line-height:1.1}
+.v-for{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--ink-soft);margin-top:6px!important}
+.v-what{font-family:var(--serif);font-size:1.55rem;color:var(--moss);margin:18px 0 8px!important;padding:10px 0;border-top:1px solid #e1e6dc;border-bottom:1px solid #e1e6dc}
+.v-msg{font-family:var(--serif);font-style:italic;color:var(--ink);min-height:1.4em;margin:8px 0!important}
+.v-from{color:var(--ink-soft);margin-top:10px!important}
+.v-foot{font-size:.8rem;color:var(--ink-soft);margin-top:22px!important}
+
+/* Hausverwaltungen */
+.hv-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px}
+.hv-list li{border-top:2px solid var(--moss-light);padding-top:18px}
+.hv-list p{color:var(--ink-soft);margin:0}
+
+@media (max-width:860px){.gift{grid-template-columns:1fr}.voucher-wrap{position:static}.hv-list{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.hv-list{grid-template-columns:1fr}.v-title{font-size:2.1rem}}
+
+/* Logo aus dem Markenpaket */
+.brand{gap:14px}
+.brand-logo{height:46px;width:auto;display:block}
+.brand-place{font-size:.8rem;color:var(--ink-soft);border-left:1px solid #d3d9c8;padding-left:12px;line-height:1.2}
+.footer-logo{height:64px;width:auto;display:block}
+.footer-owner{display:block;margin-top:10px;font-size:.88rem;color:#aebbaa}
+@media (max-width:720px){.brand-logo{height:38px}.brand-place{display:none}}
+
+/* Startseite: Logo rechts neben der Überschrift */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.hero-mark{text-align:center}
+.hero-mark img{width:100%;max-width:440px;height:auto;margin:0 auto}
+.hero-mark-sub{margin:18px auto 0;font-size:.95rem;color:var(--ink-soft);max-width:none;letter-spacing:.02em}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hero-mark{order:-1}
+  .hero-mark img{max-width:280px}
+  .hero-mark-sub{margin-top:10px}
+}
+
+/* Startseite am Handy: Logo nur einmal (groß im Startbereich) */
+@media (max-width:860px){
+  .home .site-header .brand-logo{display:none}
+  .home .site-header .brand::before{content:"";display:block;width:1px;height:38px}
+}
+
+
+/* Laub liegt hinter Texten, Buttons und Formularen (Hintergründe der Abschnitte bleiben darunter) */
+main :is(h1,h2,h3,p,.lead,.btn,label,input,select,textarea,blockquote,ul,ol,.plan,.voucher,.plz,.seg,.cal-months,.ba,.hero-mark),
+.site-footer :is(a,p,span,img,button,ul){position:relative;z-index:41}
+main .finder-result,main .build-summary{z-index:41}
+
+/* Telefon in der Kopfzeile */
+.nav .nav-tel{display:flex;align-items:center;gap:6px;color:var(--forest);font-weight:600}
+.nav .nav-tel svg{flex:none}
+
+/* Schnellkontakt-Leiste unten (nur Handy) */
+.quickbar{display:none}
+@media (max-width:860px){
+  .nav-tel-li{display:none}
+  .quickbar{position:fixed;left:0;right:0;bottom:0;z-index:46;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:1px;background:#d3d9c8;border-top:1px solid #d3d9c8;padding-bottom:env(safe-area-inset-bottom)}
+  .quickbar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:54px;background:var(--white);color:var(--forest);font-weight:700;font-size:.95rem;text-decoration:none}
+  .quickbar a.qb-main{background:var(--forest);color:#fff}
+  body{padding-bottom:58px}
+  .bs-bar{bottom:66px}
+}
+
+/* Kontaktwunsch */
+.contact-way{margin-bottom:18px}
+.callback-time{margin:14px 0 0}
+.form-fallback{margin-top:14px;padding:14px 16px;background:var(--ground);border-radius:8px}
+.form-fallback p{margin:0 0 10px;font-size:.95rem}
+
+/* Startseite auf dem Handy kompakter */
+@media (max-width:720px){
+  .section{padding:44px 0}
+  .tools{padding:44px 0}
+  .section-head{margin-bottom:24px}
+  .home .services{grid-template-columns:1fr 1fr;gap:18px 14px}
+  .home .services li{grid-template-columns:1fr;gap:6px}
+  .home .services svg{width:34px;height:34px}
+  .home .services h3{font-size:1.02rem;line-height:1.25}
+  .home .services p{display:none}
+  .home .tool-list{grid-template-columns:repeat(3,1fr);gap:12px}
+  .home .tool-list li{padding-top:14px;text-align:center}
+  .home .tool-list svg{margin:0 auto 8px;width:36px;height:36px}
+  .home .tool-list h3{font-size:.95rem;line-height:1.25}
+  .home .tool-list p{display:none}
+  .home .tools .lead{margin-bottom:0}
+  .home .about .facts{display:none}
+  .home .steps{gap:18px}
+  .home .steps li::before{font-size:1.8rem;margin-bottom:6px}
+}

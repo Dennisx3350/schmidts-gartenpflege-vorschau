@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <pattern id="mulch" width="24" height="10" patternUnits="userSpaceOnUse"><rect width="24" height="10" fill="#6b4a33"/><path d="M2 4l6-2M12 7l7-3M16 2l5 1" stroke="#9a7252" stroke-width="1.6" stroke-linecap="round"/></pattern>
+  </defs>
+  <rect width="800" height="450" fill="#eef1ea"/>
+  <rect y="296" width="800" height="154" fill="#3e7a2f"/>
+  <g fill="#5a9443"><path d="M0 296h560l-60 154H0z"/></g>
+  <g fill="#356c29"><path d="M0 296h110L40 450H0z"/><path d="M220 296h110L260 450H150z"/><path d="M440 296h110L480 450H370z"/></g>
+  <path d="M40 300 C20 300 18 240 30 210 L60 150 C70 130 90 122 110 122 L320 122 C340 122 360 130 370 150 L390 210 C402 240 400 300 380 300 Z" fill="#1c4716"/>
+  <path d="M70 180h300M60 240h320" stroke="#245a1d" stroke-width="3" opacity=".6"/>
+  <rect x="560" y="296" width="240" height="154" fill="#5b4636"/>
+  <rect x="560" y="288" width="240" height="14" fill="url(#mulch)"/>
+  <rect x="556" y="290" width="6" height="160" fill="#3a2b1f"/>
+  <g stroke="#2f6b27" stroke-width="3.4" stroke-linecap="round" fill="none">
+    <path d="M630 290q-14-24-26-40M630 290q-6-30-6-56M630 290q4-30 12-58M630 290q12-24 30-36M630 290q-20-10-38-14"/>
+    <path d="M730 290q-14-24-26-40M730 290q-6-30-6-56M730 290q4-30 12-58M730 290q12-24 30-36M730 290q18-10 36-12"/>
+  </g>
+  <g fill="#b9945c"><circle cx="604" cy="250" r="6"/><circle cx="624" cy="234" r="6"/><circle cx="642" cy="232" r="6"/><circle cx="704" cy="250" r="6"/><circle cx="724" cy="234" r="6"/><circle cx="742" cy="232" r="6"/></g>
+</svg>

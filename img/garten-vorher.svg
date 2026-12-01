@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <pattern id="tall" width="18" height="60" patternUnits="userSpaceOnUse" y="250"><path d="M2 60q-3-30-8-52M6 60q2-26 8-46M10 60q-1-34-4-58M14 60q3-22 9-38" stroke="#4f7d3b" stroke-width="2" fill="none" stroke-linecap="round"/></pattern>
+    <pattern id="soil" width="22" height="18" patternUnits="userSpaceOnUse"><rect width="22" height="18" fill="#5b4636"/><circle cx="5" cy="5" r="1.3" fill="#6f5745"/><circle cx="15" cy="12" r="1" fill="#4a3829"/></pattern>
+  </defs>
+  <rect width="800" height="450" fill="#eef1ea"/>
+  <rect y="300" width="800" height="150" fill="#5f8f45"/>
+  <rect y="250" width="560" height="60" fill="url(#tall)"/>
+  <ellipse cx="180" cy="340" rx="60" ry="10" fill="#8f9a4a" opacity=".7"/>
+  <ellipse cx="420" cy="380" rx="70" ry="12" fill="#a7a56a" opacity=".7"/>
+  <path d="M40 300 C10 300 0 230 30 200 C20 150 70 110 120 125 C140 70 210 70 240 110 C280 80 340 100 340 150 C380 150 400 200 380 240 C400 280 380 305 350 300 Z" fill="#1c4716"/>
+  <path d="M60 140l-16-24M110 120l-4-30M160 96l2-34M210 90l10-30M262 104l18-26M320 124l26-18M370 170l30-8M388 220l30 2M30 210l-26-8M20 260l-26 4" stroke="#1c4716" stroke-width="5" stroke-linecap="round"/>
+  <rect x="560" y="290" width="240" height="40" fill="url(#soil)"/>
+  <path d="M560 290q20-30 40-40M572 292q30-20 56-22M550 296q20-14 46-12" stroke="#4f7d3b" stroke-width="2.4" fill="none"/>
+  <g stroke="#7d9150" stroke-width="3" stroke-linecap="round" fill="none"><path d="M610 290l-10-26M610 290l2-30M610 290l12-24M690 290l-12-22M690 290l0-34M690 290l14-26M760 290l-8-22M760 290l4-28"/></g>
+  <g fill="#d6b94e"><circle cx="612" cy="258" r="6"/><circle cx="690" cy="254" r="6"/><circle cx="764" cy="260" r="5"/></g>
+  <g fill="#a35f36"><ellipse cx="120" cy="330" rx="9" ry="4" transform="rotate(20 120 330)"/><ellipse cx="300" cy="360" rx="9" ry="4" transform="rotate(-30 300 360)"/><ellipse cx="470" cy="330" rx="9" ry="4" transform="rotate(50 470 330)"/><ellipse cx="520" cy="400" rx="9" ry="4"/></g>
+  <g fill="#c4843f"><ellipse cx="220" cy="390" rx="9" ry="4" transform="rotate(-10 220 390)"/><ellipse cx="380" cy="420" rx="9" ry="4" transform="rotate(35 380 420)"/><ellipse cx="640" cy="350" rx="9" ry="4"/></g>
+</svg>
