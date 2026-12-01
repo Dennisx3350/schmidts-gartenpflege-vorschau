@@ -465,7 +465,7 @@ main .finder-result,main .build-summary{z-index:41}
 .v-logo{display:block;width:min(210px,62%);height:auto;margin:0 auto}
 .voucher .v-title{font-family:var(--serif);font-weight:800;font-size:1.05rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-top:10px}
 .v-body{position:relative;padding:22px 28px 6px}
-.v-mark{position:absolute;right:-46px;bottom:-40px;width:230px;opacity:.035;pointer-events:none}
+.v-nr{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(185,148,92,.55);letter-spacing:.02em}
 .voucher .v-for{font-size:1.2rem;margin-top:0!important}
 .voucher .v-what{font-size:1.6rem;font-weight:800;color:var(--forest);border-color:rgba(185,148,92,.45)}
 .v-foot{display:flex;flex-direction:column;gap:2px;font-size:.78rem;color:var(--ink-soft);padding:12px 24px 22px;margin:0!important}
