@@ -199,8 +199,8 @@
   if (!root) return;
   var M = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
   var T = [
-    ['Wege räumen und streuen, wenn es glatt wird', 'Schnee von Hecken und Sträuchern abschütteln, damit nichts bricht', 'Laubreste aus Beeten und Rasen holen'],
-    ['Letzte Gelegenheit für starken Rückschnitt – ab 1. März gilt die Schonzeit', 'Sommerblühende Sträucher zurückschneiden', 'Winterdienst bei Schnee und Glätte'],
+    ['Gehölze auf Frost- und Sturmschäden prüfen', 'Schnee von Hecken und Sträuchern abschütteln, damit nichts bricht', 'Laubreste aus Beeten und Rasen holen'],
+    ['Letzte Gelegenheit für starken Rückschnitt – ab 1. März gilt die Schonzeit', 'Sommerblühende Sträucher zurückschneiden', 'Obstgehölze und Ziersträucher auslichten'],
     ['Beete aufräumen und Stauden zurückschneiden', 'Rasen von Laub und Moos befreien', 'Erste Rasendüngung, sobald das Gras wächst'],
     ['Rasen vertikutieren und kahle Stellen nachsäen', 'Erster Rasenschnitt der Saison', 'Beete mulchen, bevor das Unkraut startet'],
     ['Rasen regelmäßig mähen – jetzt wächst er am schnellsten', 'Unkraut in Beeten und Fugen entfernen', 'Verblühte Frühlingsblüher zurückschneiden'],
@@ -210,7 +210,7 @@
     ['Rasen mit Herbstdünger stärken', 'Vertikutieren und Nachsaat sind noch möglich', 'Heckenschnitt abschließen'],
     ['Laub von Rasen und Wegen entfernen', 'Letzter Rasenschnitt vor dem Winter', 'Starker Rückschnitt von Gehölzen ist ab jetzt wieder erlaubt'],
     ['Laub entfernen und entsorgen', 'Garten winterfest machen', 'Sträucher und Hecken kräftig zurückschneiden – jetzt die richtige Zeit'],
-    ['Winterdienst: Räumen und Streuen', 'Rückschnitt an frostfreien Tagen', 'Letztes Laub aus Ecken und Beeten']
+    ['Empfindliche Stauden und Kübelpflanzen vor Frost schützen', 'Rückschnitt an frostfreien Tagen', 'Letztes Laub aus Ecken und Beeten']
   ];
   var now = new Date().getMonth();
   var bar = root.querySelector('.cal-months'), panel = root.querySelector('.cal-panel');
@@ -311,7 +311,6 @@
     ['Unkraut in Fugen und Wegen', 'Pflaster, Terrasse, Einfahrt', ['einmal im Monat', 'alle 3 Monate']],
     ['Beete mulchen', 'hält Unkraut und Feuchtigkeit in Schach', ['einmal im Jahr', '2-mal im Jahr']],
     ['Laub entfernen', 'Rasen, Beete und Wege', ['2-mal im Herbst', 'alle 2 Wochen im Herbst']],
-    ['Winterdienst', 'Räumen und Streuen', ['nach Bedarf']],
     ['Grünschnitt entsorgen', 'alles, was anfällt, kommt weg', ['bei jedem Einsatz']]
   ];
   var list = form.querySelector('.build-list');
@@ -374,7 +373,7 @@
   var KEYS = { 'Wunschpaket': 'wunschpaket', 'Gutschein': 'gutschein', 'Hausverwaltung': null };
   if (!(paket in KEYS)) return;
   sel.value = paket;
-  if (paket === 'Hausverwaltung' && !ta.value) { ta.value = 'Objektadresse:\nAnzahl Wohneinheiten / Größe der Außenanlage:\nGewünschte Leistungen (z. B. Grünpflege, Winterdienst):\n'; return; }
+  if (paket === 'Hausverwaltung' && !ta.value) { ta.value = 'Objektadresse:\nAnzahl Wohneinheiten / Größe der Außenanlage:\nGewünschte Leistungen (z. B. Rasen, Hecken, Beete, Laub):\n'; return; }
   var msg = null;
   try { msg = sessionStorage.getItem(KEYS[paket]); } catch (e) {}
   if (msg && !ta.value) ta.value = msg + (paket === 'Wunschpaket' ? '\n\nUngefähre Größe des Gartens: ' : '');
