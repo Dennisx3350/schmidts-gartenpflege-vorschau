@@ -448,3 +448,10 @@ main .finder-result,main .build-summary{z-index:41}
   .home .steps{gap:18px}
   .home .steps li::before{font-size:1.8rem;margin-bottom:6px}
 }
+
+/* Handy: Hinweis, dass man die Gartenszene seitlich wischen kann */
+.cut-swipe{display:none}
+@media (max-width:720px){
+  .cut-swipe:not([hidden]){display:block;position:absolute;left:16px;bottom:16px;font:600 .85rem var(--sans);color:#f4efe6;background:rgba(18,55,14,.55);border:1px solid rgba(244,239,230,.35);border-radius:999px;padding:7px 12px;pointer-events:none}
+  .cut-replay{right:16px}
+}

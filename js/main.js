@@ -166,24 +166,38 @@
     pose(px,ground,dir,phase,walk,bend,hand,tool,alpha);
     // Handy: Kamera folgt der Arbeit (Mähen -> Rasenkante -> Hecke -> Beet), am Ende zurück zur Mitte
     camera(t<7 ? x-45 : (t>=11.1&&t<13.7) ? 205 : t>=19.4 ? 600 : px+dir*25, t<.05);
+    const hint=document.querySelector('.cut-swipe'); if(hint) hint.hidden=t<20;
     opacity(fx,1);
     particles.forEach((el,i)=>{const active=t<7||(t>11.1&&t<13.5);const age=(t*2.2+i*.137)%1;const bx=t<7?x-35:270,by=t<7?126:60;const dx=(t<7?-1:1)*(8+i%7*3)*age;const yy=by-25*age+34*age*age;el.setAttribute('d',`M${bx+dx} ${yy}l${2+i%3} -3`);opacity(el,active?(1-age)*.8:0);});
     const times=[13.5,7,0,9.2,18.6,18.6,0];labels.forEach((l,i)=>l.classList.toggle('on',t>=times[i]));
     if(t>=20){opacity(worker,0);opacity(mower,0);opacity(fx,0);}
   }
   // Kamera für schmale Bildschirme: zeigt einen Ausschnitt in Bildschirmformat und fährt mit.
-  let camX=null, camFocus=600;
+  let camX=null, camFocus=600, userCam=false, drag=null;
   function camera(focus,instant){
     camFocus=focus;
     const r=svg.getBoundingClientRect();
     if(!r.width||!r.height) return;
     const w=Math.min(1200,300*r.width/r.height);
     if(w>=1199){ if(camX!==null){svg.setAttribute('viewBox','0 0 1200 300');camX=null;} return; }
+    if(instant) userCam=false;
+    if(userCam && camX!==null) return;            // wer selbst wischt, behält seinen Ausschnitt
     const target=Math.max(0,Math.min(1200-w,focus-w/2));
     camX=(camX===null||instant)?target:camX+(target-camX)*.06;
     svg.setAttribute('viewBox',`${camX.toFixed(1)} 0 ${w.toFixed(1)} 300`);
   }
   addEventListener('resize',()=>camera(camFocus,true));
+  // Handy: Szene mit dem Finger seitlich verschieben (senkrechtes Scrollen bleibt normal)
+  svg.style.touchAction='pan-y';
+  svg.addEventListener('pointerdown',e=>{ if(camX===null) return; drag={x:e.clientX,cam:camX}; });
+  svg.addEventListener('pointermove',e=>{
+    if(!drag) return;
+    const r=svg.getBoundingClientRect(), w=Math.min(1200,300*r.width/r.height);
+    if(Math.abs(e.clientX-drag.x)>4) userCam=true;
+    camX=Math.max(0,Math.min(1200-w,drag.cam-(e.clientX-drag.x)*w/r.width));
+    svg.setAttribute('viewBox',`${camX.toFixed(1)} 0 ${w.toFixed(1)} 300`);
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>svg.addEventListener(ev,()=>{drag=null;}));
   let raf=0;
   function play(){cancelAnimationFrame(raf);if(replay)replay.hidden=true;if(reduce.matches){apply(20);return;}let start;function frame(now){if(start===undefined)start=now;const t=Math.min(20,(now-start)/1000);apply(t);if(t<20)raf=requestAnimationFrame(frame);else if(replay)replay.hidden=false;}raf=requestAnimationFrame(frame);}
   svg.classList.add('is-animated');
