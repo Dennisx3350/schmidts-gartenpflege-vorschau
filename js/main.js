@@ -152,7 +152,9 @@
     const e=smooth(seg(t,7.7,9.2)); opacity($('edge-overgrowth'),1-e);
     attr('edge-cut','transform',`translate(0 ${118*(1-e)}) scale(1 ${e})`);
     // Heckenschnitt: Austriebe verschwinden von rechts nach links (der Gärtner steht rechts)
-    const h=smooth(seg(t,11.1,13.5)); opacity($('hedge-overgrowth'),1); attr('uncut','width',330*(1-h));
+    // Heckenschnitt: der Gärtner läuft an der Hecke entlang, der Messerbalken sitzt an der Schnittkante
+    const hp=mix(380,80,smooth(seg(t,11.1,13.2))), cutX=hp-58;
+    opacity($('hedge-overgrowth'),1); attr('uncut','width',t<11.1?330:t>=13.2?0:Math.max(0,cutX+6));
     opacity(weeds,1);
     Array.from(weeds.children).forEach((g,i)=>{
       const pull=smooth(seg(t,14.7+i*.88,15.05+i*.88));
@@ -160,15 +162,15 @@
     });
     let px=x-112, dir=1, ground=132, phase=x/10, walk=true, bend=.12, hand=[25,-62], tool='', alpha=1;
     if(t>=7 && t<9.5){px=mix(588,675,smooth(seg(t,7,7.7)));walk=t<7.7;phase=t*12;bend=.22;hand=[27,-57+9*Math.sin(t*12)];tool='<path d="M27 -65L32 -7"/><path d="M25 -9L39 -9L37 2L29 2Z" fill="#778076"/>';}
-    else if(t>=9.5 && t<11.1){px=mix(675,310,smooth(seg(t,9.5,11.1)));dir=-1;phase=px/10;bend=0;hand=[15,-55];}
-    else if(t>=11.1 && t<13.7){px=310;dir=-1;walk=false;bend=.08;hand=[35,-70-12*Math.sin((t-11.1)*2)];tool=`<path d="M30 ${hand[1]}h16" stroke="#526a3a" stroke-width="8"/><path d="M46 ${hand[1]}h28" stroke="#a0a59b" stroke-width="4"/><path d="M49 ${hand[1]-3}h24" stroke-dasharray="2 3"/>`;}
-    else if(t>=13.7){const i=Math.min(4,Math.max(0,Math.floor((t-14.3)/.88)));const local=seg(t,14.3+i*.88,15.18+i*.88);const prev=i?weedXs[i-1]-30:710;px=t<14.3?mix(310,710,smooth(seg(t,13.7,14.3))):mix(prev,weedXs[i]-30,smooth(seg(local,0,.35)));ground=122;walk=t<14.3||local<.35;phase=px/9;bend=walk?0:.85*Math.sin(Math.PI*seg(local,.35,1));hand=[30,-12-10*(1-bend)];if(t>19){alpha=1-smooth(seg(t,19,20));}}
+    else if(t>=9.5 && t<11.1){px=mix(675,380,smooth(seg(t,9.5,11.1)));dir=-1;phase=px/10;bend=0;hand=[15,-55];}
+    else if(t>=11.1 && t<13.2){px=hp;dir=-1;walk=true;phase=px/6;bend=.08;hand=[35,-78-13*Math.sin((t-11.1)*7)];tool=`<path d="M30 ${hand[1]}h16" stroke="#526a3a" stroke-width="8"/><path d="M46 ${hand[1]}h28" stroke="#a0a59b" stroke-width="4"/><path d="M49 ${hand[1]-3}h24" stroke-dasharray="2 3"/>`;}
+    else if(t>=13.2){const i=Math.min(4,Math.max(0,Math.floor((t-14.3)/.88)));const local=seg(t,14.3+i*.88,15.18+i*.88);const prev=i?weedXs[i-1]-30:710;px=t<14.3?mix(80,710,smooth(seg(t,13.2,14.3))):mix(prev,weedXs[i]-30,smooth(seg(local,0,.35)));ground=122;walk=t<14.3||local<.35;phase=px/9;bend=walk?0:.85*Math.sin(Math.PI*seg(local,.35,1));hand=[30,-12-10*(1-bend)];if(t>19){alpha=1-smooth(seg(t,19,20));}}
     pose(px,ground,dir,phase,walk,bend,hand,tool,alpha);
     // Handy: Kamera folgt der Arbeit (Mähen -> Rasenkante -> Hecke -> Beet), am Ende zurück zur Mitte
-    camera(t<7 ? x-45 : (t>=11.1&&t<13.7) ? 205 : t>=19.4 ? 600 : px+dir*25, t<.05);
+    camera(t<7 ? x-45 : (t>=11.1&&t<13.2) ? hp-70 : t>=19.4 ? 600 : px+dir*25, t<.05);
     const hint=document.querySelector('.cut-swipe'); if(hint) hint.hidden=t<20;
     opacity(fx,1);
-    particles.forEach((el,i)=>{const active=t<7||(t>11.1&&t<13.5);const age=(t*2.2+i*.137)%1;const bx=t<7?x-35:270,by=t<7?126:60;const dx=(t<7?-1:1)*(8+i%7*3)*age;const yy=by-25*age+34*age*age;el.setAttribute('d',`M${bx+dx} ${yy}l${2+i%3} -3`);opacity(el,active?(1-age)*.8:0);});
+    particles.forEach((el,i)=>{const active=t<7||(t>11.1&&t<13.2);const age=(t*2.2+i*.137)%1;const bx=t<7?x-35:cutX,by=t<7?126:54;const dx=(t<7?-1:1)*(8+i%7*3)*age;const yy=by-25*age+34*age*age;el.setAttribute('d',`M${bx+dx} ${yy}l${2+i%3} -3`);opacity(el,active?(1-age)*.8:0);});
     const times=[13.5,7,0,9.2,18.6,18.6,0];labels.forEach((l,i)=>l.classList.toggle('on',t>=times[i]));
     if(t>=20){opacity(worker,0);opacity(mower,0);opacity(fx,0);}
   }
