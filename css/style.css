@@ -85,6 +85,16 @@ p{margin:0 0 1em;max-width:var(--measure)}
 .service-detail:first-child{border-top:0;padding-top:0}
 .service-detail ul{margin:0 0 1em;padding-left:1.2em}
 .service-detail li{margin-bottom:.3em}
+/* Leistungsseite etwas kompakter */
+.page-leistungen .page-head{padding:48px 0 36px}
+.page-leistungen .page-head h1{font-size:clamp(1.9rem,3.6vw,2.6rem);max-width:28ch}
+.page-leistungen .section{padding:56px 0}
+.page-leistungen .section-head{margin-bottom:24px}
+.page-leistungen .section-head h2{font-size:clamp(1.55rem,2.8vw,2.1rem)}
+.page-leistungen .service-detail{gap:14px 44px;padding:28px 0}
+.page-leistungen .service-detail h2{font-size:clamp(1.3rem,2.2vw,1.7rem)}
+.page-leistungen .service-detail p,.page-leistungen .service-detail li{font-size:.95rem}
+.page-leistungen .lead{font-size:1.05rem}
 
 /* Ablauf */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:step}
@@ -483,3 +493,4 @@ main .finder-result,main .build-summary{z-index:41}
   .nav a{padding:8px 9px}
   .nav .nav-tel span{display:none}
 }
+@media (max-width:720px){.page-leistungen .page-head{padding:32px 0 26px}.page-leistungen .section{padding:36px 0}.page-leistungen .service-detail{gap:10px;padding:22px 0}}
